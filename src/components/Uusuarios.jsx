@@ -1,5 +1,8 @@
 import axios from 'axios';
+import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
+import UserProfile from './UserProfile';
 
 export default function Usuarios() {
   const [users, setUsers] = useState([]);
@@ -42,9 +45,11 @@ export default function Usuarios() {
 
   if (loading) {
     return (
-      <p className="text-green-600 text-center animate-pulse transition ease-in-out">
-        Carregando...
-      </p>
+      <motion.div
+        animate={{ rotate: [0, 360] }}
+        transition={{ duration: 1, repeat: Infinity }}
+        className={`w-14 h-14 border-8 rounded-full border-green-500 border-t-transparent `}
+      ></motion.div>
     );
   }
   if (erro) {
@@ -69,6 +74,9 @@ export default function Usuarios() {
           <li>Nenhum usuário encontrado.</li>
         )}
       </ul>
+      <ErrorBoundary>
+        <UserProfile />
+      </ErrorBoundary>
     </section>
   );
 }

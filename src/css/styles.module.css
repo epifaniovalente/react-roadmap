@@ -2,7 +2,9 @@
     margin:0;
     padding: 0;
 }
-
+.loading{
+    border: dotted 2px darkgreen;
+}
 .nav{
     display: flex ;
     align-items: center;
