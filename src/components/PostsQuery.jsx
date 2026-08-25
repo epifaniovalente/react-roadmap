@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+// import api from '../api/api';
 
 const buscarPosts = async () => {
   const { data } = await axios.get(
@@ -7,6 +8,11 @@ const buscarPosts = async () => {
   );
   return data;
 };
+
+// const verUsuarios = async () => {
+//   const {data} = await api.get('/usuarios')
+//   return data
+// }
 
 export default function PostsQuery() {
 

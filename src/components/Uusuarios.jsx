@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from './ErrorBoundary';
 import UserProfile from './UserProfile';
+// import api from '../api/api';
 
 export default function Usuarios() {
   const [users, setUsers] = useState([]);
@@ -41,6 +42,14 @@ export default function Usuarios() {
 
     buscarDadosAPI();
     // BuscarUsuarios();
+
+    // async function verUsers() {
+    //   const dados = await api.get('/usuarios')
+    //   setUsers(dados.data)
+    // }
+
+    // verUsers()
+
   }, []);
 
   if (loading) {

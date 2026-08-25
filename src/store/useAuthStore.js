@@ -1,19 +1,27 @@
-import { create } from "zustand";
+import { create } from 'zustand';
+// import { storage } from './storege';
 
 const useAuthStore = create((set) => ({
-    usuarioLogado: null,
-    tipoPerfil: null,
+  id: null,
+  usuario: null,
+  email: null,
+  // tipoPerfil: null,
 
-    fazerLogin: (nome) => set({
-        usuarioLogado: nome,
-        // tipoPerfil: tipo
+  //   AO MONTAR O APP CAREEGAMOS A SESSAO ANTERIOR
+
+  fazerLogin: (data) =>
+    set({ 
+      id: data.id,
+      usuario: data.nome,
+      email: data.email,
     }),
 
-    fazerLogout: () => set({
-        usuarioLogado: null,
-        // tipoPerfil: null
+  fazerLogout: () =>
+    set({
+      id: null,
+      usuario: null,
+      email: null,
     }),
+}));
 
-}))
-
-export default useAuthStore
+export default useAuthStore;

@@ -19,7 +19,7 @@ export class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-6 bg-red-500/10 border border-red-500 rounded-xl text-center text-red-200">
+        <div className="p-6 bg-red-500/10 border border-red-500 rounded-xl text-center text-red-400">
           <h2 className="text-xl font-bold mb-2">
             Ops! Algo deu errado nesta secção.
           </h2>
